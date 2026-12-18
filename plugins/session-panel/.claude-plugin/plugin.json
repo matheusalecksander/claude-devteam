@@ -1,0 +1,9 @@
+{
+  "name": "session-panel",
+  "version": "0.2.1",
+  "description": "Painel lateral com limites de uso, contexto, custo e subagents em execução com seus modelos",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Matheus Alecksander"
+  }
+}

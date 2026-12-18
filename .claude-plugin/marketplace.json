@@ -1,0 +1,19 @@
+{
+  "name": "matheus-plugins",
+  "description": "Plugins pessoais do Matheus para Claude Code",
+  "owner": {
+    "name": "Matheus Alecksander"
+  },
+  "plugins": [
+    {
+      "name": "devteam",
+      "source": "./plugins/devteam",
+      "description": "Time de desenvolvimento completo via subagents especializados, com roteamento de modelo por custo/complexidade"
+    },
+    {
+      "name": "session-panel",
+      "source": "./plugins/session-panel",
+      "description": "Painel lateral com limites de uso, contexto, custo e subagents em execução com seus modelos"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Converte um relatório Markdown em PDF (pandoc + typst). Uso: devteam-md2pdf <entrada.md> [saida.pdf]
+set -euo pipefail
+
+input="${1:-}"
+[[ -f "$input" ]] || { echo "Uso: devteam-md2pdf <entrada.md> [saida.pdf]" >&2; exit 2; }
+output="${2:-${input%.md}.pdf}"
+command -v pandoc >/dev/null || { echo "pandoc não encontrado. Instale: brew install pandoc" >&2; exit 1; }
+command -v typst >/dev/null || { echo "typst não encontrado. Instale: brew install typst" >&2; exit 1; }
+
+pandoc "$input" -o "$output" --pdf-engine=typst \
+  -V papersize=a4 -V margin.x=2cm -V margin.y=2.2cm \
+  -V mainfont="Helvetica Neue" -V fontsize=10.5pt -V lang=pt -V region=BR \
+  -V section-numbering=""
+echo "$output"

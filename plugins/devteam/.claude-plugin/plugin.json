@@ -1,0 +1,6 @@
+{
+  "name": "devteam",
+  "version": "0.6.0",
+  "description": "Time de desenvolvimento via subagents: oracle, implementer, designer, qa, po, librarian, fixer, observer, docs e transcriber — modelos baratos para tarefas simples e caros para trabalho pesado.",
+  "author": { "name": "Matheus Alecksander" }
+}

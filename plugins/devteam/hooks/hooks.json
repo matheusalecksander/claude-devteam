@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sed \"s#{{PLUGIN_ROOT}}#${CLAUDE_PLUGIN_ROOT}#g\" \"${CLAUDE_PLUGIN_ROOT}/hooks/orchestrator.md\"; f=\"$HOME/.claude/devteam.local.md\"; if [ -f \"$f\" ]; then printf '\\n## Contexto local (~/.claude/devteam.local.md)\\n\\n'; cat \"$f\"; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

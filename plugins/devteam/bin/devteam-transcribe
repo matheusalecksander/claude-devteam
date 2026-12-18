@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Transcreve um áudio com whisper.cpp local. Uso: devteam-transcribe <arquivo> [idioma=pt]
+set -euo pipefail
+
+input="${1:-}"
+lang="${2:-pt}"
+model="${WHISPER_MODEL:-$HOME/.cache/whisper-cpp/ggml-large-v3-turbo.bin}"
+
+[[ -n "$input" ]] || { echo "Uso: devteam-transcribe <arquivo> [idioma]" >&2; exit 2; }
+[[ -f "$input" ]] || { echo "Arquivo não encontrado: $input" >&2; exit 1; }
+command -v whisper-cli >/dev/null || { echo "whisper-cli não encontrado. Instale: brew install whisper-cpp" >&2; exit 1; }
+command -v ffmpeg >/dev/null || { echo "ffmpeg não encontrado. Instale: brew install ffmpeg" >&2; exit 1; }
+[[ -f "$model" ]] || { echo "Modelo não encontrado em $model. Baixe um ggml (ex.: ggml-large-v3-turbo.bin) para ~/.cache/whisper-cpp/ ou defina WHISPER_MODEL." >&2; exit 1; }
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+ffmpeg -nostdin -loglevel error -y -i "$input" -ar 16000 -ac 1 -c:a pcm_s16le "$tmp/audio.wav"
+whisper-cli -m "$model" -f "$tmp/audio.wav" -l "$lang" -nt -otxt -of "$tmp/out" >/dev/null 2>&1
+cat "$tmp/out.txt"
